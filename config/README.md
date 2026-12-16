@@ -1,6 +1,6 @@
 # Tool configuration
 
-One file per tool, identical to what CI runs (T14). Rules that a tool enforces cite the tool and rule code in their
+One file per tool, identical to what CI runs. Rules that a tool enforces cite the tool and rule code in their
 `Enforced by` field.
 
 Planned files (added in phase 2):
@@ -17,5 +17,5 @@ Planned files (added in phase 2):
 | `.tflint.hcl` | tflint |
 | `.checkov.yaml` | Checkov |
 
-The previous Pylint configuration is in [`../legacy/.pylintrc`](../legacy/README.md) and is removed one release after
+The previous Pylint configuration is in [`legacy/.pylintrc`](legacy/.pylintrc) and is removed one release after
 the new configuration ships.

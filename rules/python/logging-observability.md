@@ -106,7 +106,7 @@ loggers:
 - **Level:** MUST
 - **Applies to:** services that authenticate users from a session
 - **Enforced by:** unit tests of the formatter with and without a user; code review
-- **Why:** investigating an error needs to know who triggered it. Two fields are appended to the OpenTelemetry block; the formatter reads them from the request context and prints `-` when there is no user (probes, workers, startup, unauthenticated requests). The organization is quoted because it can contain spaces. The full session is never logged at INFO; it goes to DEBUG and the level is raised temporarily to investigate a 403.
+- **Why:** investigating an error needs to know who triggered it. Two fields are appended to the OpenTelemetry block; the formatter reads them from the request context and prints `-` when there is no user (probes, workers, startup, unauthenticated requests). The organization is quoted because it can contain spaces. The full session and credentials are never logged; at DEBUG only the user identifier, the organization and the scopes are logged, and the level is raised temporarily to investigate a 403.
 - **Source:** Internal observability standard.
 
 Correct:
@@ -117,7 +117,7 @@ formatters:
     format: "%(asctime)s %(levelname)s [%(name)s] [%(filename)s:%(lineno)d] [trace_id=%(otelTraceID)s span_id=%(otelSpanID)s resource.service.name=%(otelServiceName)s enduser.id=%(enduserId)s dataint.organization=%(enduserOrganization)s] - %(message)s"
 ```
 ```python
-logger.debug("Session data %s", session.model_dump())
+logger.debug("Session email=%s organization=%s scopes=%s", session.email, session.organization.domain_name, sorted(session.scopes))
 ```
 
 Incorrect:
@@ -168,7 +168,7 @@ class TimingMiddleware(BaseHTTPMiddleware):
 
 Correct:
 ```python
-EXCLUDED_PATHS = frozenset({"/", "/metrics"})
+EXCLUDED_PATHS = frozenset({"/healthz", "/readyz", "/metrics"})
 
 
 class AccessLogMiddleware:

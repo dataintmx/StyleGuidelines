@@ -1,7 +1,7 @@
 # Contributing
 
 Contribution workflow (branches, commits, pull requests, review) is defined in the organization-wide `CONTRIBUTING.md`
-in `dataintmx/.github` (T23) and is not repeated here. This file only covers what is specific to this repository.
+and is not repeated here. This file only covers what is specific to this repository.
 
 ## Proposing a rule
 

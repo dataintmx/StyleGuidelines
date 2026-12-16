@@ -163,7 +163,7 @@ Decisions taken on 2026-11-23 (P1–P5):
 | ID | Decision |
 |---|---|
 | P1 | Docstrings are allowed only on the public API of reusable libraries. |
-| P2 | Branch names carry no issue number. The link to the issue goes in the pull request with `Closes #N`. This is defined by the organization-wide `CONTRIBUTING.md` (T23) and is not duplicated here. |
+| P2 | Branch names carry no issue number. The link to the issue goes in the pull request with `Closes #N`. This is defined by the organization-wide `CONTRIBUTING.md` and is not duplicated here. |
 | P3 | Python line length is 100 columns. |
 | P4 | PHP and WordPress are removed from the auxiliary guides. |
 | P5 | The comment check starts as informational for one week, then becomes blocking. |

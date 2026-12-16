@@ -560,4 +560,4 @@ const a_bigger_than_b=a>b;
 
 ### 4.1.1. Pylint
 
-El archivo de configuración para pylint puede descargarse [aquí](./Config/.pylintrc).
+El archivo de configuración para pylint puede descargarse [aquí](../config/legacy/.pylintrc).

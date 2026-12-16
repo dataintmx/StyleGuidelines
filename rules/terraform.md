@@ -28,14 +28,14 @@ startup_probe {
   timeout_seconds   = 3
   failure_threshold = 60
   http_get {
-    path = "/"
+    path = "/healthz"
     port = 8000
   }
 }
 readiness_probe {
   period_seconds = 3
   http_get {
-    path = "/"
+    path = "/readyz"
     port = 8000
   }
 }
@@ -44,7 +44,7 @@ liveness_probe {
   timeout_seconds   = 3
   failure_threshold = 3
   http_get {
-    path = "/"
+    path = "/healthz"
     port = 8000
   }
 }
@@ -57,7 +57,7 @@ liveness_probe {
   period_seconds        = 3
   timeout_seconds       = 1
   http_get {
-    path = "/"
+    path = "/healthz"
     port = 8000
   }
 }
