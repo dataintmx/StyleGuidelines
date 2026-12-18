@@ -4,6 +4,13 @@ Changes to rules: additions, changes and withdrawals, each with a date and the r
 
 ## Unreleased
 
+API rules.
+
+- Added `PY-API-001`: read CORS origins from configuration, never `*` with credentials.
+- Added `PY-API-002`: rate limit at the edge, and in the app for credential endpoints and costly operations.
+- Added `TS-API-001`: read `detail` from the error body, never `message`, and show `trace_id` on 5xx.
+- New topic code `API` in the root README.
+
 Phase 2, first batch.
 
 - Added `GEN-CMT-001`, `GEN-CFG-001`.

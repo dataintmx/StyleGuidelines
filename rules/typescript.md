@@ -13,6 +13,7 @@ internationalization, secrets and quality gates.
 | [TS-TYP-002](#ts-typ-002--declare-shared-types-in-types-and-keep-functions-out-of-them) | Declare shared types in `types/` and keep functions out of them | MUST |
 | [TS-ARC-001](#ts-arc-001--separate-presentation-from-logic) | Separate presentation from logic | MUST |
 | [TS-ARC-002](#ts-arc-002--keep-the-data-access-layer-thin-and-handle-errors-in-the-hook) | Keep the data-access layer thin and handle errors in the hook | SHOULD |
+| [TS-API-001](#ts-api-001--read-detail-from-the-error-body-never-message-and-show-trace_id-on-5xx) | Read `detail` from the error body, never `message`, and show `trace_id` on 5xx | MUST |
 | [TS-NAM-001](#ts-nam-001--follow-the-naming-and-export-conventions) | Follow the naming and export conventions | MUST |
 | [TS-INT-001](#ts-int-001--key-translations-by-namespace-and-update-every-locale) | Key translations by namespace and update every locale | MUST |
 | [TS-SEC-001](#ts-sec-001--supply-secrets-and-environment-values-through-environment-variables) | Supply secrets and environment values through environment variables | MUST |
@@ -278,6 +279,33 @@ async getCitySummary(cityId: string) {
         return { data: null, error };
     }
 }
+```
+
+### TS-API-001 — Read `detail` from the error body, never `message`, and show `trace_id` on 5xx
+
+- **Level:** MUST
+- **Applies to:** frontends that call the DataInt APIs
+- **Enforced by:** code review; a test of the HTTP client with an error body of `{ detail, trace_id }`
+- **Why:** the APIs return errors in the FastAPI format, so the text is in `detail`; `message` is always empty. On 5xx the body also carries `trace_id`, which the error screen shows as a support code and the error report includes, so support can find the trace. Server text is never rendered unescaped.
+- **Source:** Internal API standard, 2026.
+
+Correct:
+```typescript
+type ApiErrorBody = { detail: string; trace_id?: string };
+
+const toApiError = (status: number, body: ApiErrorBody) => ({
+    status,
+    message: body.detail,
+    supportCode: status >= 500 ? body.trace_id : undefined,
+});
+```
+
+Incorrect:
+```typescript
+const toApiError = (status: number, body: { message: string }) => ({
+    status,
+    message: body.message,
+});
 ```
 
 ### TS-NAM-001 — Follow the naming and export conventions

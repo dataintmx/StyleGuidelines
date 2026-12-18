@@ -14,6 +14,7 @@ people and by coding agents: every rule has a stable ID, a level and, whenever p
 | Python (index) | `PY-*` | [`rules/python.md`](rules/python.md) |
 | Python: formatting and naming | `PY-STY`, `PY-NAM` | [`rules/python/style-and-naming.md`](rules/python/style-and-naming.md) |
 | Python: configuration | `PY-CFG` | [`rules/python/config.md`](rules/python/config.md) |
+| Python: HTTP APIs | `PY-API` | [`rules/python/api.md`](rules/python/api.md) |
 | Python: logging and observability | `PY-LOG`, `PY-OBS` | [`rules/python/logging-observability.md`](rules/python/logging-observability.md) |
 | Python: runtime (Gunicorn) | `PY-RUN` | [`rules/python/runtime-gunicorn.md`](rules/python/runtime-gunicorn.md) |
 | Python: Celery | `PY-CEL` | [`rules/python/celery.md`](rules/python/celery.md) |
@@ -38,6 +39,8 @@ people and by coding agents: every rule has a stable ID, a level and, whenever p
 | [PY-NAM-001](rules/python/style-and-naming.md#py-nam-001--use-snake_case-pascalcase-and-upper_snake_case) | Use `snake_case`, `PascalCase` and `UPPER_SNAKE_CASE` | MUST |
 | [PY-CFG-001](rules/python/config.md#py-cfg-001--read-the-environment-only-in-a-cached-basesettings-class) | Read the environment only in a cached `BaseSettings` class | MUST |
 | [PY-CFG-002](rules/python/config.md#py-cfg-002--fail-at-startup-when-a-required-value-is-missing) | Fail at startup when a required value is missing | MUST |
+| [PY-API-001](rules/python/api.md#py-api-001--read-cors-origins-from-configuration-never--with-credentials) | Read CORS origins from configuration, never `*` with credentials | MUST |
+| [PY-API-002](rules/python/api.md#py-api-002--rate-limit-at-the-edge-and-in-the-app-for-credential-endpoints-and-costly-operations) | Rate limit at the edge, and in the app for credential endpoints and costly operations | SHOULD |
 | [PY-LOG-001](rules/python/logging-observability.md#py-log-001--use-the-standard-logging-configuration-and-never-log-credentials) | Use the standard logging configuration and never log credentials | MUST |
 | [PY-LOG-002](rules/python/logging-observability.md#py-log-002--use-one-log-format-with-trace-and-span-ids) | Use one log format with trace and span IDs | MUST |
 | [PY-LOG-003](rules/python/logging-observability.md#py-log-003--configure-logging-before-telemetry-and-silence-the-server-access-loggers) | Configure logging before telemetry and silence the server access loggers | MUST |
@@ -67,6 +70,7 @@ people and by coding agents: every rule has a stable ID, a level and, whenever p
 | [TS-TYP-002](rules/typescript.md#ts-typ-002--declare-shared-types-in-types-and-keep-functions-out-of-them) | Declare shared types in `types/` and keep functions out of them | MUST |
 | [TS-ARC-001](rules/typescript.md#ts-arc-001--separate-presentation-from-logic) | Separate presentation from logic | MUST |
 | [TS-ARC-002](rules/typescript.md#ts-arc-002--keep-the-data-access-layer-thin-and-handle-errors-in-the-hook) | Keep the data-access layer thin and handle errors in the hook | SHOULD |
+| [TS-API-001](rules/typescript.md#ts-api-001--read-detail-from-the-error-body-never-message-and-show-trace_id-on-5xx) | Read `detail` from the error body, never `message`, and show `trace_id` on 5xx | MUST |
 | [TS-NAM-001](rules/typescript.md#ts-nam-001--follow-the-naming-and-export-conventions) | Follow the naming and export conventions | MUST |
 | [TS-INT-001](rules/typescript.md#ts-int-001--key-translations-by-namespace-and-update-every-locale) | Key translations by namespace and update every locale | MUST |
 | [TS-SEC-001](rules/typescript.md#ts-sec-001--supply-secrets-and-environment-values-through-environment-variables) | Supply secrets and environment values through environment variables | MUST |

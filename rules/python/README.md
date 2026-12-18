@@ -7,6 +7,7 @@ docstrings are allowed only on the public API of reusable libraries (P1).
 |---|---|
 | [`style-and-naming.md`](style-and-naming.md) | `PY-STY`, `PY-NAM` |
 | [`config.md`](config.md) | `PY-CFG` |
+| [`api.md`](api.md) | `PY-API` |
 | [`logging-observability.md`](logging-observability.md) | `PY-LOG`, `PY-OBS` |
 | [`runtime-gunicorn.md`](runtime-gunicorn.md) | `PY-RUN` |
 | [`celery.md`](celery.md) | `PY-CEL` |
