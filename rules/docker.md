@@ -57,7 +57,7 @@ CMD ["node", "dist/server.js"]
 
 Correct:
 ```dockerfile
-FROM python:3.12.7-slim-bookworm
+FROM python:3.13.18-slim-bookworm
 ```
 
 Incorrect:

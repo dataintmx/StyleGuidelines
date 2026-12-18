@@ -37,7 +37,7 @@ sqlalchemy = "*"
 
 Correct:
 ```dockerfile
-FROM python:3.13 AS requirements-stage
+FROM python:3.13.18-slim-bookworm AS requirements-stage
 RUN poetry export --only main --without-hashes -o /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /code/requirements.txt
 ```

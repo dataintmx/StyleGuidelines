@@ -7,6 +7,7 @@ Index of the Python rules (`PY-*`). Each topic has its own file in this director
 |---|---|---|
 | Formatting and naming | `PY-STY`, `PY-NAM` | [`python/style-and-naming.md`](python/style-and-naming.md) |
 | Configuration | `PY-CFG` | [`python/config.md`](python/config.md) |
+| HTTP APIs | `PY-API` | [`python/api.md`](python/api.md) |
 | Logging and observability | `PY-LOG`, `PY-OBS` | [`python/logging-observability.md`](python/logging-observability.md) |
 | Runtime (Gunicorn) | `PY-RUN` | [`python/runtime-gunicorn.md`](python/runtime-gunicorn.md) |
 | Celery | `PY-CEL` | [`python/celery.md`](python/celery.md) |
@@ -22,6 +23,8 @@ Rules (full text in each topic file):
 | [PY-NAM-001](python/style-and-naming.md#py-nam-001--use-snake_case-pascalcase-and-upper_snake_case) | Use `snake_case`, `PascalCase` and `UPPER_SNAKE_CASE` | MUST |
 | [PY-CFG-001](python/config.md#py-cfg-001--read-the-environment-only-in-a-cached-basesettings-class) | Read the environment only in a cached `BaseSettings` class | MUST |
 | [PY-CFG-002](python/config.md#py-cfg-002--fail-at-startup-when-a-required-value-is-missing) | Fail at startup when a required value is missing | MUST |
+| [PY-API-001](python/api.md#py-api-001--read-cors-origins-from-configuration-never--with-credentials) | Read CORS origins from configuration, never `*` with credentials | MUST |
+| [PY-API-002](python/api.md#py-api-002--rate-limit-at-the-edge-and-in-the-app-for-credential-endpoints-and-costly-operations) | Rate limit at the edge, and in the app for credential endpoints and costly operations | SHOULD |
 | [PY-LOG-001](python/logging-observability.md#py-log-001--use-the-standard-logging-configuration-and-never-log-credentials) | Use the standard logging configuration and never log credentials | MUST |
 | [PY-LOG-002](python/logging-observability.md#py-log-002--use-one-log-format-with-trace-and-span-ids) | Use one log format with trace and span IDs | MUST |
 | [PY-LOG-003](python/logging-observability.md#py-log-003--configure-logging-before-telemetry-and-silence-the-server-access-loggers) | Configure logging before telemetry and silence the server access loggers | MUST |

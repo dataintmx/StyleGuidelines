@@ -4,6 +4,14 @@ Changes to rules: additions, changes and withdrawals, each with a date and the r
 
 ## Unreleased
 
+API rules.
+
+- Added `PY-API-001`: read CORS origins from configuration, never `*` with credentials.
+- Added `PY-API-002`: rate limit at the edge, and in the app for credential endpoints and costly operations.
+- Added `TS-API-001`: read `detail` from the error body, never `message`, and show `trace_id` on 5xx.
+- New topic code `API` in the root README.
+- Changed the examples of `DKR-IMG-002` and `PY-DEP` to the pinned `python:3.13.18-slim-bookworm`, so both follow the exact-version rule.
+
 Phase 2, first batch.
 
 - Added `GEN-CMT-001`, `GEN-CFG-001`.
